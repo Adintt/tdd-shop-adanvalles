@@ -101,6 +101,22 @@ class UserServiceTest {
         verify(userRepository).findById(USER_ID);
     }
 
+    @Test
+    void shouldThrowExceptionWhenUserNotFoundById() {
+        // Arrange
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.empty());
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.findById(USER_ID)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains(String.valueOf(USER_ID)));
+        verify(userRepository).findById(USER_ID);
+    }
+
     private User createValidUser() {
         return new User(USER_ID, VALID_NAME, VALID_SURNAME);
     }
