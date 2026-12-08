@@ -28,15 +28,13 @@ class OrderTest {
     private static final long USER_ID = 10L;
     private static final double VALID_PRICE = 49.99;
 
+    //Se han quitado los arranges para no hacer codigo redundante
+
     @Test
     void shouldStartInDraftStatus() {
-        // Arrange
-        long orderId = ORDER_ID;
-        long userId = USER_ID;
-        double price = VALID_PRICE;
 
         // Act
-        Order order = new Order(orderId, userId, price);
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
 
         // Assert
         assertEquals(OrderStatus.DRAFT, order.getStatus());
@@ -124,13 +122,11 @@ class OrderTest {
     @ValueSource(doubles = {0, -0.01, -10.0})
     void shouldRejectPriceLowerOrEqualThanZero(double invalidPrice) {
         // Arrange
-        long orderId = ORDER_ID;
-        long userId = USER_ID;
 
         // Act
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new Order(orderId, userId, invalidPrice)
+                () -> new Order(ORDER_ID, USER_ID, invalidPrice)
         );
 
         // Assert

@@ -22,38 +22,48 @@ class UserTest {
     private static final String VALID_NAME = "Pepito";
     private static final String VALID_SURNAME = "Garcia";
 
+    //Se han quitado los arranges para no hacer codigo redundante
+
     @Test
     void shouldCreateUserWithIdNameAndSurname() {
-        // Arrange
-        long userId = USER_ID;
-        String name = VALID_NAME;
-        String surname = VALID_SURNAME;
 
         // Act
-        User user = new User(userId, name, surname);
+        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
 
         // Assert
-        assertEquals(userId, user.getId());
-        assertEquals(name, user.getName());
-        assertEquals(surname, user.getSurname());
+        assertEquals(USER_ID, user.getId());
+        assertEquals(VALID_NAME, user.getName());
+        assertEquals(VALID_SURNAME, user.getSurname());
     }
 
     @ParameterizedTest
     @NullAndEmptySource
     @ValueSource(strings = {"   "})
     void shouldRejectEmptyName(String invalidName) {
-        // Arrange
-        long userId = USER_ID;
-        String surname = VALID_SURNAME;
 
         // Act
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> new User(userId, invalidName, surname)
+                () -> new User(USER_ID, invalidName, VALID_SURNAME)
         );
 
         // Assert
         assertTrue(exception.getMessage().toLowerCase().contains("name"));
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    void shouldRejectNullSurname(String invalidSurname) {
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new User(USER_ID, VALID_NAME, invalidSurname)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().toLowerCase().contains("surname"));
     }
 
 }
