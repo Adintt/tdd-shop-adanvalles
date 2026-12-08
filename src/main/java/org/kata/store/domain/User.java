@@ -15,6 +15,9 @@ public class User {
     private final String surname;
 
     public User(long id, String name, String surname) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("User name must not be null or blank");
+        }
         this.id = id;
         this.name = name;
         this.surname = surname;
