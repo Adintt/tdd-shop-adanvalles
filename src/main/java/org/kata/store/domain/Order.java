@@ -14,19 +14,35 @@ package org.kata.store.domain;
  * Un @ParameterizedTest te ahorra repetir tests casi iguales.
  */
 public class Order {
+    private final long id;
     private final long userId;
+    private final double price;
     private OrderStatus status;
 
     public Order(long id, long userId, double price) {
+        this(id, userId, price, OrderStatus.DRAFT);
+    }
+
+    public Order(long id, long userId, double price, OrderStatus status) {
         if (price <= 0) {
             throw new IllegalArgumentException("Order price must be greater than zero");
         }
+        this.id = id;
         this.userId = userId;
-        this.status = OrderStatus.DRAFT;
+        this.price = price;
+        this.status = status;
+    }
+
+    public long getId() {
+        return id;
     }
 
     public long getUserId() {
         return userId;
+    }
+
+    public double getPrice() {
+        return price;
     }
 
     public OrderStatus getStatus() {

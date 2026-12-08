@@ -5,6 +5,8 @@ import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
 import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.PostgresOrderRepository;
+import org.kata.store.repository.PostgresUserRepository;
 import org.kata.store.repository.UserRepository;
 import org.kata.store.service.OrderService;
 import org.kata.store.service.UserService;
