@@ -62,4 +62,22 @@ class OrderServiceTest {
         verify(userRepository).existsById(USER_ID);
         verify(orderRepository).save(order);
     }
+
+    @Test
+    void shouldRejectOrderWhenUserDoesNotExist() {
+        // Arrange
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
+        when(userRepository.existsById(USER_ID)).thenReturn(false);
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> orderService.save(order)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains(String.valueOf(USER_ID)));
+        verify(userRepository).existsById(USER_ID);
+        verify(orderRepository, never()).save(any());
+    }
 }
