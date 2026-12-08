@@ -17,6 +17,9 @@ public class Order {
     private OrderStatus status;
 
     public Order(long id, long userId, double price) {
+        if (price <= 0) {
+            throw new IllegalArgumentException("Order price must be greater than zero");
+        }
         this.status = OrderStatus.DRAFT;
     }
 
@@ -26,5 +29,14 @@ public class Order {
 
     public void advance() {
         this.status = this.status.next();
+    }
+
+    public void changeStatus(OrderStatus newStatus) {
+        if (!this.status.canTransitionTo(newStatus)) {
+            throw new IllegalStateException(
+                    "Cannot transition order from " + this.status + " to " + newStatus
+            );
+        }
+        this.status = newStatus;
     }
 }

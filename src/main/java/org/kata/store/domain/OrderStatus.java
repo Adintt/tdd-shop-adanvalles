@@ -23,7 +23,17 @@ public enum OrderStatus {
         return switch (this) {
             case DRAFT -> PROCESSED;
             case PROCESSED -> DISPATCHED;
-            case DISPATCHED, DELIVERED -> DELIVERED;
+            case DISPATCHED -> DELIVERED;
+            case DELIVERED -> throw new IllegalStateException(
+                    "Cannot advance order from final status DELIVERED"
+            );
         };
+    }
+
+    public boolean canTransitionTo(OrderStatus target) {
+        if (this == DELIVERED) {
+            return false;
+        }
+        return target == next();
     }
 }
