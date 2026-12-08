@@ -18,12 +18,16 @@ import static org.junit.jupiter.api.Assertions.*;
  * Pista: assertThrows(...) te devuelve la excepción, así puedes comprobar también su mensaje.
  */
 class UserTest {
+    private static final long USER_ID = 1L;
+    private static final String VALID_NAME = "Pepito";
+    private static final String VALID_SURNAME = "Garcia";
+
     @Test
     void shouldCreateUserWithIdNameAndSurname() {
         // Arrange
-        long userId = 1L;
-        String name = "Pepito";
-        String surname = "García";
+        long userId = USER_ID;
+        String name = VALID_NAME;
+        String surname = VALID_SURNAME;
 
         // Act
         User user = new User(userId, name, surname);
@@ -39,8 +43,8 @@ class UserTest {
     @ValueSource(strings = {"   "})
     void shouldRejectEmptyName(String invalidName) {
         // Arrange
-        long userId = 1L;
-        String surname = "García";
+        long userId = USER_ID;
+        String surname = VALID_SURNAME;
 
         // Act
         IllegalArgumentException exception = assertThrows(
