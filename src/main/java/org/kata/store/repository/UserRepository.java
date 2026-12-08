@@ -14,4 +14,5 @@ import org.kata.store.domain.User;
  */
 public interface UserRepository {
     User save(User user);
+    boolean existsById(long id);
 }
