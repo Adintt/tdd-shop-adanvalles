@@ -1,5 +1,21 @@
 package org.kata.store.service;
 
+import org.junit.jupiter.api.Test;
+import org.kata.store.domain.User;
+import org.kata.store.repository.UserRepository;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+
 /*
  * TODO: Tests unitarios de UserService con Mockito.
  *
@@ -14,4 +30,57 @@ package org.kata.store.service;
  * @ExtendWith(MockitoExtension.class) y @Mock.
  */
 class UserServiceTest {
+    private static final long USER_ID = 1L;
+    private static final String VALID_NAME = "Pepito";
+    private static final String VALID_SURNAME = "García";
+
+    @Mock
+    private UserRepository userRepository;
+
+    @InjectMocks
+    private UserService userService;
+
+    @Test
+    void shouldSaveNewUser() {
+        // Arrange
+        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        when(userRepository.save(user)).thenReturn(user);
+
+        // Act
+        User savedUser = userService.save(user);
+
+        // Assert
+        assertEquals(user, savedUser);
+        verify(userRepository).save(user);
+    }
+
+    @Test
+    void shouldRejectDuplicateUserWhenSaving() {
+        // Arrange
+        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        when(userRepository.existsById(USER_ID)).thenReturn(true);
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.save(user)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains("already exists"));
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    void shouldRejectNullUserWhenSaving() {
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.save(null)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().toLowerCase().contains("user"));
+        verifyNoInteractions(userRepository);
+    }
 }
