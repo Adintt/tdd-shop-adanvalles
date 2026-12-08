@@ -3,6 +3,7 @@ package org.kata.store.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
@@ -81,7 +82,108 @@ class OrderServiceTest {
         verify(orderRepository, never()).save(any());
     }
 
+    @Test
+    void shouldRejectNullOrderWhenSaving() {
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> orderService.save(null)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().toLowerCase().contains("order"));
+        verifyNoInteractions(userRepository, orderRepository);
+    }
+
+    @Test
+    void shouldFindOrderById() {
+        // Arrange
+        Order expectedOrder = createValidOrder();
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(expectedOrder));
+
+        // Act
+        Order foundOrder = orderService.findById(ORDER_ID);
+
+        // Assert
+        assertEquals(expectedOrder, foundOrder);
+        verify(orderRepository).findById(ORDER_ID);
+    }
+
+    @Test
+    void shouldThrowExceptionWhenOrderNotFoundById() {
+        // Arrange
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.empty());
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> orderService.findById(ORDER_ID)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains(String.valueOf(ORDER_ID)));
+        verify(orderRepository).findById(ORDER_ID);
+    }
+
+    @Test
+    void shouldAdvanceOrderStatus() {
+        // Arrange
+        Order order = createValidOrder();
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        when(orderRepository.save(order)).thenReturn(order);
+
+        // Act
+        Order updatedOrder = orderService.advanceStatus(ORDER_ID);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, updatedOrder.getStatus());
+        verify(orderRepository).findById(ORDER_ID);
+        verify(orderRepository).save(order);
+    }
+
+    @Test
+    void shouldNotSaveOrderWhenAdvanceFailsOnDeliveredOrder() {
+        // Arrange
+        Order deliveredOrder = createDeliveredOrder();
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(deliveredOrder));
+
+        // Act
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> orderService.advanceStatus(ORDER_ID)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains("DELIVERED"));
+        verify(orderRepository).findById(ORDER_ID);
+        verify(orderRepository, never()).save(any());
+    }
+
+    @Test
+    void shouldChangeOrderStatus() {
+        // Arrange
+        Order order = createValidOrder();
+        when(orderRepository.findById(ORDER_ID)).thenReturn(Optional.of(order));
+        when(orderRepository.save(order)).thenReturn(order);
+
+        // Act
+        Order updatedOrder = orderService.changeStatus(ORDER_ID, OrderStatus.PROCESSED);
+
+        // Assert
+        assertEquals(OrderStatus.PROCESSED, updatedOrder.getStatus());
+        verify(orderRepository).findById(ORDER_ID);
+        verify(orderRepository).save(order);
+    }
+
     private Order createValidOrder() {
         return new Order(ORDER_ID, USER_ID, VALID_PRICE);
+    }
+
+    private Order createDeliveredOrder() {
+        Order order = createValidOrder();
+        order.advance();
+        order.advance();
+        order.advance();
+        return order;
     }
 }

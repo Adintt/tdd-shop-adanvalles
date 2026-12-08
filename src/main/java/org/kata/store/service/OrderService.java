@@ -1,11 +1,12 @@
 package org.kata.store.service;
 
 import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
 /*
- * TODO: Registro de pedidos.
+ *
  *
  * Requisitos (escribe primero el test de cada uno):
  *   - Crear un pedido para un usuario: queda en estado DRAFT.
@@ -28,9 +29,29 @@ public class OrderService {
     }
 
     public Order save(Order order) {
+        if (order == null) {
+            throw new IllegalArgumentException("Order must not be null");
+        }
         if (!userRepository.existsById(order.getUserId())) {
             throw new IllegalArgumentException("User with id " + order.getUserId() + " does not exist");
         }
+        return orderRepository.save(order);
+    }
+
+    public Order findById(long id) {
+        return orderRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Order with id " + id + " not found"));
+    }
+
+    public Order advanceStatus(long id) {
+        Order order = findById(id);
+        order.advance();
+        return orderRepository.save(order);
+    }
+
+    public Order changeStatus(long id, OrderStatus newStatus) {
+        Order order = findById(id);
+        order.changeStatus(newStatus);
         return orderRepository.save(order);
     }
 }

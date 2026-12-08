@@ -133,6 +133,21 @@ class OrderTest {
         assertTrue(exception.getMessage().toLowerCase().contains("price"));
     }
 
+    @Test
+    void shouldNotMoveBackwardsFromProcessedToDraft() {
+        // Arrange
+        Order order = createOrderAfterAdvances(1);
+
+        // Act
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> order.changeStatus(OrderStatus.DRAFT)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains("PROCESSED") && exception.getMessage().contains("DRAFT"));
+    }
+
     private Order createOrderAfterAdvances(int advances) {
         Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
         for (int i = 0; i < advances; i++) {

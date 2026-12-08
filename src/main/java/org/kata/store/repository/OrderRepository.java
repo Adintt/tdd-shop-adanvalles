@@ -2,6 +2,8 @@ package org.kata.store.repository;
 
 import org.kata.store.domain.Order;
 
+import java.util.Optional;
+
 /*
  * TODO: Almacén de pedidos.
  *
@@ -11,5 +13,6 @@ import org.kata.store.domain.Order;
  * y con never() que NO lo guarda cuando la validación falla.
  */
 public interface OrderRepository {
+    Optional<Order> findById(long id);
     Order save(Order order);
 }
