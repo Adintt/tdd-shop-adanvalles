@@ -28,7 +28,9 @@ public class OrderService {
     }
 
     public Order save(Order order) {
-        userRepository.existsById(order.getUserId());
+        if (!userRepository.existsById(order.getUserId())) {
+            throw new IllegalArgumentException("User with id " + order.getUserId() + " does not exist");
+        }
         return orderRepository.save(order);
     }
 }
