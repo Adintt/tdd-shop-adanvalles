@@ -70,4 +70,18 @@ class OrderServiceTest {
         assertTrue(exception.getMessage().contains("already exists"));
         verify(userRepository, never()).save(any());
     }
+
+    @Test
+    void shouldRejectNullUserWhenSaving() {
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.save(null)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().toLowerCase().contains("user"));
+        verifyNoInteractions(userRepository);
+    }
+
 }
