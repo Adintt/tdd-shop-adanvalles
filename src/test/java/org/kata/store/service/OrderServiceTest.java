@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /*
- * TODO: Tests unitarios de OrderService con Mockito.
+ *
  *
  * UserRepository y OrderRepository son dependencias: se sustituyen por dobles de prueba.
  *
@@ -50,7 +50,7 @@ class OrderServiceTest {
     @Test
     void shouldSaveNewOrder() {
         // Arrange
-        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
+        Order order = createValidOrder();
         when(userRepository.existsById(USER_ID)).thenReturn(true);
         when(orderRepository.save(order)).thenReturn(order);
 
@@ -66,7 +66,7 @@ class OrderServiceTest {
     @Test
     void shouldRejectOrderWhenUserDoesNotExist() {
         // Arrange
-        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
+        Order order = createValidOrder();
         when(userRepository.existsById(USER_ID)).thenReturn(false);
 
         // Act
@@ -79,5 +79,9 @@ class OrderServiceTest {
         assertTrue(exception.getMessage().contains(String.valueOf(USER_ID)));
         verify(userRepository).existsById(USER_ID);
         verify(orderRepository, never()).save(any());
+    }
+
+    private Order createValidOrder() {
+        return new Order(ORDER_ID, USER_ID, VALID_PRICE);
     }
 }
