@@ -21,15 +21,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.
  */
 class OrderTest {
+    private static final long ORDER_ID = 1L;
+    private static final long USER_ID = 10L;
+    private static final double VALID_PRICE = 49.99;
+
     @Test
     void shouldStartInDraftStatus() {
-        // Arrange
-        long orderId = 1L;
-        long userId = 10L;
-        double price = 49.99;
+        // Arrange -> Lo dejo comentado
+        //  long orderId = ORDER_ID;
+        //   long userId = USER_ID;
+        //   double price = VALID_PRICE;
 
         // Act
-        Order order = new Order(orderId, userId, price);
+        Order order = new Order(ORDER_ID,USER_ID,VALID_PRICE);
 
         // Assert
         assertEquals(OrderStatus.DRAFT, order.getStatus());
@@ -38,7 +42,7 @@ class OrderTest {
     @Test
     void shouldMoveFromDraftToProcessed() {
         // Arrange
-        Order order = new Order(1L, 10L, 49.99);
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
 
         // Act
         order.advance();
@@ -50,7 +54,7 @@ class OrderTest {
     @Test
     void shouldMoveFromProcessedToDispatched() {
         // Arrange
-        Order order = new Order(1L, 10L, 49.99);
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
         order.advance();
 
         // Act
@@ -63,7 +67,7 @@ class OrderTest {
     @Test
     void shouldMoveFromDispatchedToDelivered() {
         // Arrange
-        Order order = new Order(1L, 10L, 49.99);
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
         order.advance();
         order.advance();
 
