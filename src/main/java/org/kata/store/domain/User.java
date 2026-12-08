@@ -15,12 +15,8 @@ public class User {
     private final String surname;
 
     public User(long id, String name, String surname) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("User name must not be null or blank");
-        }
-        if (surname == null || surname.isBlank()) {
-            throw new IllegalArgumentException("User surname must not be null or blank");
-        }
+        validateNotBlank(name, "name");
+        validateNotBlank(surname, "surname");
         this.id = id;
         this.name = name;
         this.surname = surname;
@@ -36,5 +32,11 @@ public class User {
 
     public String getSurname() {
         return surname;
+    }
+
+    private static void validateNotBlank(String value, String fieldName) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("User " + fieldName + " must not be null or blank");
+        }
     }
 }
