@@ -19,7 +19,7 @@ import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verify;
 
 /*
- * TODO: Tests unitarios de UserService con Mockito.
+ *
  *
  * El UserRepository es una dependencia: aquí se sustituye por un mock, nunca por la implementación real.
  *
