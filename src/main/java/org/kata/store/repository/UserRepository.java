@@ -2,6 +2,8 @@ package org.kata.store.repository;
 
 import org.kata.store.domain.User;
 
+import java.util.Optional;
+
 /*
  * TODO: Almacén de usuarios.
  *
@@ -14,5 +16,6 @@ import org.kata.store.domain.User;
  */
 public interface UserRepository {
     User save(User user);
+    Optional<User> findById(long id);
     boolean existsById(long id);
 }
