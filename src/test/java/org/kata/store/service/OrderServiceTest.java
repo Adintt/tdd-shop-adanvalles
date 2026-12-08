@@ -8,7 +8,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -53,5 +53,22 @@ class OrderServiceTest {
         // Assert
         assertEquals(user, savedUser);
         verify(userRepository).save(user);
+    }
+
+    @Test
+    void shouldRejectDuplicateUserWhenSaving() {
+        // Arrange
+        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        when(userRepository.existsById(USER_ID)).thenReturn(true);
+
+        // Act
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.save(user)
+        );
+
+        // Assert
+        assertTrue(exception.getMessage().contains("already exists"));
+        verify(userRepository, never()).save(any());
     }
 }
