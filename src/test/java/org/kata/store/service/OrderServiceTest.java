@@ -8,6 +8,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -82,6 +84,20 @@ class OrderServiceTest {
         // Assert
         assertTrue(exception.getMessage().toLowerCase().contains("user"));
         verifyNoInteractions(userRepository);
+    }
+
+    @Test
+    void shouldFindUserById() {
+        // Arrange
+        User expectedUser = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.of(expectedUser));
+
+        // Act
+        User foundUser = userService.findById(USER_ID);
+
+        // Assert
+        assertEquals(expectedUser, foundUser);
+        verify(userRepository).findById(USER_ID);
     }
 
 }
