@@ -98,11 +98,11 @@ La nota máxima es 10 y para aprobar hace falta un 5.
 
 ## Antes de entregar
 
-- [ ] `mvn clean verify` termina en `BUILD SUCCESS`.
-- [ ] El historial de commits muestra las fases rojo, verde y refactor.
-- [ ] La cobertura en SonarQube es ≥ 80 % y la captura está en este README.
-- [ ] No hay ningún token ni contraseña en el repositorio.
-- [ ] Los tests siguen el patrón AAA y tienen nombres que explican el comportamiento.
+- [X] `mvn clean verify` termina en `BUILD SUCCESS`.
+- [X] El historial de commits muestra las fases rojo, verde y refactor.
+- [X] La cobertura en SonarQube es ≥ 80 % y la captura está en este README.
+- [X] No hay ningún token ni contraseña en el repositorio.
+- [X] Los tests siguen el patrón AAA y tienen nombres que explican el comportamiento.
 
 ## Material de referencia del taller
 
@@ -121,6 +121,16 @@ Tenéis las diapositivas subidas en la raíz de este proyecto ;)
 
 Tienes ejemplos resueltos de Mockito, Cucumber y Testcontainers en la rama `feat/tennis` de este repositorio.
 
+## Pequeña explicación de algunas decisiones
+La parte de integración con testcontainers se encuentra en una rama distinta llamada tdd-shop-adanvalles-it, el resto esta en main
+
+Para esta implementación tomé varias decisiones pensando en aplicar TDD y mantener el dominio lo más desacoplado posible. Mantuve las entidades y los servicios sin anotaciones de Spring ni JPA, y apoyados en repositorios en memoria con HashMap para no atar la lógica de negocio a un framework y conseguir que todos los tests unitarios se ejecuten al instante. En Order referencio al usuario mediante su userId en lugar de meter el objeto User completo para mantener ambos agregados independientes y comprobar solo su existencia con existsById. También paso los identificadores por constructor sin generadores automáticos, valido el price al crear el pedido sin guardarlo como atributo al no existir ningún requisito que pida consultarlo después, y evité los setters públicos encapsulando todas las transiciones en advance(), changeStatus() y OrderStatus para proteger la máquina de estados desde el propio dominio.
+
+Respecto al ciclo de TDD, en varias iteraciones omití la fase de refactor de forma intencionada porque el código mínimo con el que pasaba a green a mi parecer ya quedaba bastante claro y no veía que hiciera falta tocarlo.
+
 ## Mi captura de SonarQube
 
-<!-- Sustituye esta línea por tu captura: ![Cobertura en SonarQube](docs/sonar.png) -->
+![Cobertura en SonarQube](docs/sonar.png)
+
+
+

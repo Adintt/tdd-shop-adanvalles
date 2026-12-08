@@ -5,7 +5,7 @@ import org.kata.store.domain.Order;
 import java.util.Optional;
 
 /*
- * TODO: Almacén de pedidos.
+ *
  *
  * Igual que UserRepository: en los tests unitarios de los servicios se sustituye por un doble de prueba.
  *
