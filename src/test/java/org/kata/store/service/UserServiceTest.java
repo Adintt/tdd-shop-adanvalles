@@ -1,10 +1,12 @@
 package org.kata.store.service;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.kata.store.domain.User;
 import org.kata.store.repository.UserRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
@@ -29,6 +31,7 @@ import static org.mockito.Mockito.verify;
  * Pista: puedes crear los mocks con mock(UserRepository.class) o con
  * @ExtendWith(MockitoExtension.class) y @Mock.
  */
+@ExtendWith(MockitoExtension.class)
 class UserServiceTest {
     private static final long USER_ID = 1L;
     private static final String VALID_NAME = "Pepito";
@@ -43,7 +46,7 @@ class UserServiceTest {
     @Test
     void shouldSaveNewUser() {
         // Arrange
-        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        User user = createValidUser();
         when(userRepository.save(user)).thenReturn(user);
 
         // Act
@@ -57,7 +60,7 @@ class UserServiceTest {
     @Test
     void shouldRejectDuplicateUserWhenSaving() {
         // Arrange
-        User user = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        User user = createValidUser();
         when(userRepository.existsById(USER_ID)).thenReturn(true);
 
         // Act
@@ -87,7 +90,7 @@ class UserServiceTest {
     @Test
     void shouldFindUserById() {
         // Arrange
-        User expectedUser = new User(USER_ID, VALID_NAME, VALID_SURNAME);
+        User expectedUser = createValidUser();
         when(userRepository.findById(USER_ID)).thenReturn(Optional.of(expectedUser));
 
         // Act
@@ -98,4 +101,7 @@ class UserServiceTest {
         verify(userRepository).findById(USER_ID);
     }
 
+    private User createValidUser() {
+        return new User(USER_ID, VALID_NAME, VALID_SURNAME);
+    }
 }
