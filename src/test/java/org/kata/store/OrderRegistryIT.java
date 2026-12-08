@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.kata.store.domain.Order;
 import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
+import org.kata.store.repository.InMemoryOrderRepository;
+import org.kata.store.repository.InMemoryUserRepository;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 import org.kata.store.service.OrderService;
@@ -12,7 +14,7 @@ import org.kata.store.service.UserService;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /*
- * TODO: Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
+ *
  *
  * A diferencia de los tests unitarios, aquí NO se usan mocks: se conectan las piezas reales
  * (servicios + repositorios) y se prueba un flujo completo. Por ejemplo:
