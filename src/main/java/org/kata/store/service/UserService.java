@@ -30,6 +30,7 @@ public class UserService {
     }
 
     public User findById(long id) {
-        return userRepository.findById(id).orElse(null);
+        return userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("User with id " + id + " not found"));
     }
 }
