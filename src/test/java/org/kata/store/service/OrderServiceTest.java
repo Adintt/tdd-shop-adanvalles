@@ -2,7 +2,9 @@ package org.kata.store.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.kata.store.domain.Order;
 import org.kata.store.domain.User;
+import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -32,5 +34,32 @@ import static org.mockito.Mockito.*;
  */
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
+    private static final long ORDER_ID = 1L;
+    private static final long USER_ID = 10L;
+    private static final double VALID_PRICE = 49.99;
 
+    @Mock
+    private OrderRepository orderRepository;
+
+    @Mock
+    private UserRepository userRepository;
+
+    @InjectMocks
+    private OrderService orderService;
+
+    @Test
+    void shouldSaveNewOrder() {
+        // Arrange
+        Order order = new Order(ORDER_ID, USER_ID, VALID_PRICE);
+        when(userRepository.existsById(USER_ID)).thenReturn(true);
+        when(orderRepository.save(order)).thenReturn(order);
+
+        // Act
+        Order savedOrder = orderService.save(order);
+
+        // Assert
+        assertEquals(order, savedOrder);
+        verify(userRepository).existsById(USER_ID);
+        verify(orderRepository).save(order);
+    }
 }
