@@ -59,5 +59,19 @@ class OrderTest {
         // Assert
         assertEquals(OrderStatus.DISPATCHED, order.getStatus());
     }
+
+    @Test
+    void shouldMoveFromDispatchedToDelivered() {
+        // Arrange
+        Order order = new Order(1L, 10L, 49.99);
+        order.advance();
+        order.advance();
+
+        // Act
+        order.advance();
+
+        // Assert
+        assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
 }
 
