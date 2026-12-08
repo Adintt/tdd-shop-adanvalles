@@ -27,8 +27,10 @@ public class Order {
     public void advance() {
         if (this.status == OrderStatus.DRAFT) {
             this.status = OrderStatus.PROCESSED;
-        } else {
+        } else if (this.status == OrderStatus.PROCESSED) {
             this.status = OrderStatus.DISPATCHED;
+        } else {
+            this.status = OrderStatus.DELIVERED;
         }
     }
 }
