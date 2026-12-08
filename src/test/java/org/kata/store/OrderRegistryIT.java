@@ -19,7 +19,7 @@ import java.sql.Connection;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /*
- * TODO: Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
+ *
  *
  * A diferencia de los tests unitarios, aquí NO se usan mocks: se conectan las piezas reales
  * (servicios + repositorios) y se prueba un flujo completo. Por ejemplo:
@@ -35,6 +35,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 @Testcontainers
 class OrderRegistryIT {
+    private static final long USER_ID = 1L;
+    private static final String VALID_NAME = "Pepito";
+    private static final String VALID_SURNAME = "García";
+    private static final long ORDER_ID = 100L;
+    private static final double VALID_PRICE = 49.99;
+
     @Container
     private static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
 
@@ -48,18 +54,18 @@ class OrderRegistryIT {
             OrderService orderService = new OrderService(orderRepository, userRepository);
 
             // Act
-            User savedUser = userService.save(new User(1L, "Pepito", "García"));
-            Order createdOrder = orderService.save(new Order(100L, savedUser.getId(), 49.99));
+            User savedUser = userService.save(new User(USER_ID, VALID_NAME, VALID_SURNAME));
+            Order createdOrder = orderService.save(new Order(ORDER_ID, savedUser.getId(), VALID_PRICE));
             OrderStatus initialStatus = createdOrder.getStatus();
 
-            orderService.advanceStatus(100L);
-            orderService.advanceStatus(100L);
-            Order deliveredOrder = orderService.advanceStatus(100L);
+            orderService.advanceStatus(ORDER_ID);
+            orderService.advanceStatus(ORDER_ID);
+            Order deliveredOrder = orderService.advanceStatus(ORDER_ID);
 
             // Assert
             assertEquals(OrderStatus.DRAFT, initialStatus);
             assertEquals(OrderStatus.DELIVERED, deliveredOrder.getStatus());
-            assertEquals(OrderStatus.DELIVERED, orderService.findById(100L).getStatus());
+            assertEquals(OrderStatus.DELIVERED, orderService.findById(ORDER_ID).getStatus());
         }
     }
 }
